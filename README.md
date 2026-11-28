@@ -43,7 +43,7 @@ The field arithmetic, GHASH, key-recovery, and forgery are covered by unit tests
 ## What Can Go Wrong
 
 - **Nonce reuse in AES-GCM:** reusing any (key, nonce) pair allows an attacker with two ciphertexts to recover `P1 ⊕ P2` and, via Joux's "forbidden attack," solve a polynomial equation over GF(2¹²⁸) for candidate GHASH keys H — enabling tag forgery under that nonce.
-- **Random nonce collision:** with randomly generated 96-bit nonces, NIST SP 800-38D §8.3 caps AES-GCM at 2³² invocations per key — the limit that holds the probability of a repeated IV at or below the 2⁻³² bound required by §8, and deliberately far stricter than the ~2⁴⁸ birthday bound of a 96-bit space. Rotate keys well before this limit.
+- **Random nonce collision:** with randomly generated 96-bit nonces, NIST SP 800-38D §8.3 caps the total at 2³² invocations across all devices sharing the key — the limit that holds the probability of a repeated IV at or below the 2⁻³² bound required by §8, and deliberately far stricter than the ~2⁴⁸ birthday bound of a 96-bit space. Rotate keys well before this limit.
 - **Missing AAD binding:** failing to include the correct Additional Authenticated Data allows an attacker to swap AAD contexts (e.g., replay an old ciphertext in a new session).
 - **AES-GCM-SIV equality leakage:** repeating the same key, nonce, AAD, and plaintext reproduces the tag and ciphertext. This lab uses empty AAD. Ciphertext lengths remain visible, and a few observed results do not establish the construction's security bounds.
 - **Truncated tags:** AES-GCM allows tags shorter than 128 bits. Tags below 96 bits are vulnerable to forgery by online guessing. Always use 128-bit tags.

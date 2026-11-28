@@ -439,11 +439,11 @@
           <h3>E2 — Decision Guidance</h3>
           <div class="scenario">
             <h4>Scenario 1 — Single server, sequential encryption</h4>
-            <p>AES-GCM with a counter nonce is safe. Nonce uniqueness is easy to guarantee. No need for SIV overhead.</p>
+            <p>A counter works when each encryption under the same key gets a distinct nonce. Reserve counter values durably before using them. After a restart or restore, resume beyond every value already reserved, or install a fresh key. Retire the key before the counter wraps.</p>
           </div>
           <div class="scenario">
             <h4>Scenario 2 — Distributed system, multiple encryptors</h4>
-            <p>Coordinating nonces across servers is error-prone. AES-GCM-SIV degrades gracefully on accidental reuse. Use SIV or use random 96-bit nonces with AES-GCM (collision risk is low at &lt; 2³² messages per key).</p>
+            <p>With independent, uniformly random 96-bit GCM nonces, count encryptions across all devices using the same key. Two servers making 2³¹ encryptions each have together reached the 2³²-invocation limit in NIST SP 800-38D §8.3 for this construction. At that total, the probability of at least one collision is below 2⁻³³.</p>
           </div>
           <div class="scenario">
             <h4>Scenario 3 — Key wrapping and key storage</h4>
