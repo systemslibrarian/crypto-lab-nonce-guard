@@ -146,7 +146,7 @@
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Nonce reuse isn't hypothetical: production HTTPS servers have shipped it, handing attackers full plaintext recovery and tag forgery. A misuse-resistant AEAD can limit this damage, subject to its construction assumptions and usage bounds.</p>
+          <p class="cl-hero-why-text">Nonce reuse isn't hypothetical: a 2016 Internet-wide study found 184 HTTPS servers repeating AES-GCM nonces, breaking authenticity and enabling content injection. Reuse also exposes the plaintext XOR; recovering plaintext from it requires known or guessed content. A misuse-resistant AEAD can limit this damage, subject to its construction assumptions and usage bounds.</p>
         </aside>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light mode">🌙</button>
       </header>
@@ -165,11 +165,11 @@
         <h2 id="section-a-heading">A — What is a Nonce?</h2>
 
         <div class="card">
-          <h3 id="a1-heading">A1 — The one rule</h3>
-          <p>A <strong>nonce</strong> (number used once) in AEAD schemes is a per-encryption value that must be <em>unique</em> for every encryption under the same key. It does not need to be secret. AES-GCM uses a <strong>96-bit nonce</strong> (12 bytes). The security proof assumes the nonce is never reused — and the rest of this page is what happens when that one rule is broken.</p>
+          <h3 id="a1-heading">A1 — The GCM rule and this lab's profile</h3>
+          <p>A <strong>nonce</strong> (number used once) is a per-encryption value that does not need to be secret. For AES-GCM, an IV must not repeat under the same key. NIST SP 800-38D recommends 96-bit IVs but permits other supported lengths; the RFC 5116 AES-GCM profile exercised here fixes the nonce at <strong>96 bits</strong> (12 bytes). RFC 8452 also fixes AES-GCM-SIV's nonce at 96 bits, but gives it bounded misuse resistance if repetition happens. It still recommends randomly generated nonces instead of intentional reuse.</p>
           <p>NIST SP 800-38D calls it an <strong>Initialization Vector (IV)</strong>; RFC 5116 calls it a <strong>nonce</strong> — same concept.</p>
           <div class="nonce-visual">
-            <p class="output-label">96-BIT NONCE (12 BYTES)</p>
+            <p class="output-label">96-BIT NONCE USED BY THIS LAB (12 BYTES)</p>
             <div id="nonce-display" class="nonce-display" role="img" aria-label="Example nonce: 12 random hex bytes"></div>
           </div>
           <p class="tag-note">No theory yet — go break it first. Head to <a href="#section-b">Section B</a>, flip the nonce toggle, and watch AES-GCM leak. Then <a href="#section-c">Section C</a> explains the algebra behind what you just saw.</p>
@@ -179,7 +179,7 @@
       <!-- ============ SECTION B: Live Attack Demo (interaction FIRST) ============ -->
       <section id="section-b" aria-labelledby="section-b-heading">
         <h2 id="section-b-heading">B — See It Break (Live Attack Demo)</h2>
-        <p class="section-lead">Encrypt two messages under AES-GCM and AES-GCM-SIV with the same key. Leave the nonce toggle <strong>on</strong> to reuse the nonce, then run the attack. Level 1 uses your messages and reveals only their XOR, not either plaintext. Level 2 also runs on your messages: it factors the key equation their two (ciphertext, tag) pairs produce, recovers the GHASH key <code>H</code>, and forges a tag real AES-GCM accepts. <strong>Curiosity first:</strong> see the break here, then jump to <a href="#section-c">Section C</a> for <em>why</em> it happened.</p>
+        <p class="section-lead">Encrypt two messages under AES-GCM and AES-GCM-SIV with the same sample key. Each construction generates its own nonce pair; with the toggle <strong>on</strong>, each construction separately reuses its first nonce for its second message. Level 1 uses your messages and reveals only their XOR, not either plaintext. Level 2 also runs on your messages: it factors the key equation their two (ciphertext, tag) pairs produce, recovers the GHASH key <code>H</code>, and forges a tag real AES-GCM accepts. <strong>Curiosity first:</strong> see the break here, then jump to <a href="#section-c">Section C</a> for <em>why</em> it happened.</p>
 
         <div class="controls" role="group" aria-label="Encryption controls">
           <div class="control-grid">
@@ -245,7 +245,7 @@
       <!-- ============ SECTION C: Why It Breaks (theory AFTER the payoff) ============ -->
       <section id="section-c" aria-labelledby="section-c-heading">
         <h2 id="section-c-heading">C — Why It Breaks</h2>
-        <p class="section-lead">You just watched AES-GCM leak. Here is the algebra behind it. Two levels: the first cracks <em>confidentiality</em> (recovering the plaintexts), the second cracks <em>integrity</em> (forging tags). Each turns on one idea — <strong>a shared secret term that cancels when you XOR two things together</strong>. The animations below show that cancellation happen.</p>
+        <p class="section-lead">You just watched AES-GCM leak. Here is the algebra behind it. Two levels: the first exposes the <em>plaintext XOR</em>; known or guessed content can then recover the overlapping bytes of the other plaintext, as the demo does with Message 1. The second cracks <em>integrity</em> by forging tags. Each turns on one idea — <strong>a shared secret term that cancels when you XOR two things together</strong>. The animations below show that cancellation happening.</p>
 
         <div class="card">
           <h3 id="c-l1-heading">C1 — Level 1: keystream reuse (confidentiality)</h3>
@@ -280,7 +280,7 @@
             <button type="button" class="secondary cancel-btn" id="cancel-l1-btn" aria-describedby="cancel-l1-caption">Cancel the shared keystream ▶</button>
             <p id="cancel-l1-caption" class="cancel-caption" role="status" aria-live="polite">The same keystream (highlighted) sits in both ciphertexts.</p>
           </div>
-          <p>Because <code>x ⊕ x = 0</code>, the identical keystream blocks annihilate each other. What's left is <strong>C₁ ⊕ C₂ = P₁ ⊕ P₂</strong> — the XOR of the two plaintexts, with no key involved at all. In practice that often recovers both messages (via crib-dragging / known structure). This is exactly the <code>Recovered P₁ ⊕ P₂</code> you saw in <a href="#section-b">Section B</a>.</p>
+          <p>Because <code>x ⊕ x = 0</code>, the identical keystream blocks annihilate each other. What's left is <strong>C₁ ⊕ C₂ = P₁ ⊕ P₂</strong> — the XOR of the two plaintexts, with no key involved at all. That XOR is not either plaintext by itself; known or guessed content and message structure can support crib-dragging and recovery. This is exactly the <code>Recovered P₁ ⊕ P₂</code> you saw in <a href="#section-b">Section B</a>.</p>
         </div>
 
         <div class="card">
@@ -400,8 +400,8 @@
           <div class="siv-compare-controls">
             <p class="output-label" id="siv-compare-label">Compare against a second message B:</p>
             <div class="toggle-row" role="radiogroup" aria-labelledby="siv-compare-label">
-              <button type="button" class="chip-toggle is-active" id="siv-mode-same" role="radio" aria-checked="true">Send the same message twice</button>
-              <button type="button" class="chip-toggle" id="siv-mode-diff" role="radio" aria-checked="false">Change one byte</button>
+              <button type="button" class="chip-toggle is-active" id="siv-mode-same" role="radio" aria-checked="true" tabindex="0">Send the same message twice</button>
+              <button type="button" class="chip-toggle" id="siv-mode-diff" role="radio" aria-checked="false" tabindex="-1">Change the message</button>
             </div>
           </div>
           <div id="siv-compare-output" class="siv-tag-output"></div>
@@ -422,7 +422,7 @@
               </thead>
               <tbody>
                 <tr><td>Standard</td><td>NIST SP 800-38D</td><td>RFC 8452</td></tr>
-                <tr><td>Nonce size</td><td>96 bits</td><td>96 bits</td></tr>
+                <tr><td>Nonce size</td><td>96 bits in the RFC 5116 profile used here; NIST GCM supports other IV lengths</td><td>96 bits (fixed by RFC 8452)</td></tr>
                 <tr><td>Nonce reuse consequence</td><td class="text-broken">Plaintext XOR; GHASH-subkey recovery and forgery under the stated attack conditions</td><td class="text-warning">Misuse resistance under stated bounds; equality and length remain visible</td></tr>
                 <tr><td>Performance</td><td>~1 pass</td><td>~2 passes (extra POLYVAL)</td></tr>
                 <tr><td>FIPS approved</td><td>Yes</td><td class="text-warning">No — an IRTF CFRG spec (RFC 8452), not a NIST mode</td></tr>
@@ -446,8 +446,8 @@
             <p>With independent, uniformly random 96-bit GCM nonces, count encryptions across all devices using the same key. Two servers making 2³¹ encryptions each have together reached the 2³²-invocation limit in NIST SP 800-38D §8.3 for this construction. At that total, the probability of at least one collision is below 2⁻³³.</p>
           </div>
           <div class="scenario">
-            <h4>Scenario 3 — Key wrapping and key storage</h4>
-            <p>AES-GCM-SIV is designed for this — short messages, repeated access to the same key, nonce coordination difficult. Google's Tink offers AES-GCM-SIV as a supported AEAD key type for its nonce-misuse resistance, though it recommends AES128_GCM for most uses.</p>
+            <h4>Scenario 3 — Stored data with fallible nonce coordination</h4>
+            <p>AES-GCM-SIV is an AEAD option when an application's supported library makes accidental nonce reuse a realistic concern. Google's Tink offers AES-GCM-SIV as a supported AEAD key type for its nonce-misuse resistance, though it recommends AES128_GCM for most uses. That support is not a claim that RFC 8452 defines a dedicated key-wrapping mode.</p>
           </div>
         </div>
 
@@ -477,18 +477,13 @@
 
       <footer>
         <p>Part of the <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a> portfolio</p>
-        <nav aria-label="Related demos">
-          <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a>
-          <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a>
-          <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a>
-        </nav>
-        <p class="related-demos">Related demos:
+        <nav class="related-demos" aria-label="Related demos">Related demos:
           <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">crypto-lab-aes-modes</a>
           <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">crypto-lab-chacha20-stream</a>
           <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">crypto-lab-mac-race</a>
           <a href="https://systemslibrarian.github.io/crypto-lab-ascon/">crypto-lab-ascon</a>
           <a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">crypto-lab-padding-oracle</a>
-        </p>
+        </nav>
         <p><em>"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</em></p>
       </footer>
     </div>

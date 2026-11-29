@@ -136,16 +136,18 @@ test('Level 2 declines, rather than faking, past its stated root-search budget',
   await expect(output).toContainText('INTEGRITY BROKEN');
 });
 
-test('the key-wrapping scenario claims no more about Tink than Tink does', async ({ page }) => {
+test('the stored-data scenario claims no more about Tink or RFC 8452 than they do', async ({ page }) => {
   await page.goto('.');
 
   // Tink's AEAD documentation presents AES-GCM-SIV as a supported key type
   // "resistant to accidental nonce misuse" and recommends AES128_GCM for most
-  // uses; it does not say Tink wraps keys with it.
-  const scenario = page.locator('.scenario', { hasText: 'Key wrapping and key storage' });
+  // uses; neither that page nor RFC 8452 defines it as a key-wrapping mode.
+  const scenario = page.locator('.scenario', { hasText: 'Stored data with fallible nonce coordination' });
   await expect(scenario).toContainText('offers AES-GCM-SIV as a supported AEAD key type');
   await expect(scenario).toContainText('recommends AES128_GCM for most uses');
   await expect(scenario).not.toContainText('uses it for key wrapping');
+  await expect(scenario).not.toContainText('designed for this');
+  await expect(scenario).toContainText('not a claim that RFC 8452 defines a dedicated key-wrapping mode');
 });
 
 test('the screen-reader announcement claims the integrity break only when the badges do', async ({
@@ -180,4 +182,78 @@ test('the screen-reader announcement claims the integrity break only when the ba
   await page.locator('#btn-attack').click();
   await expect(status).toContainText('nonce-reuse attacks on this page do not apply');
   await expect(status).not.toContainText('recovered exactly');
+});
+
+test('the SIV exhibit preserves RFC 8452 zero-length plaintexts', async ({ page }) => {
+  await page.goto('.');
+  await page.locator('#siv-input').fill('');
+
+  const messageA = page.locator('#siv-tag-output');
+  await expect(messageA.locator('.hex-output').nth(0)).toHaveText('(empty — 0 bytes)');
+  await expect(messageA.locator('.hex-output').nth(3)).toHaveText('(empty — 0 bytes)');
+  await expect(messageA.locator('.hex-output').nth(1)).toHaveText(/^[0-9a-f]{32}$/);
+
+  await page.locator('#siv-mode-diff').click();
+  const messageB = page.locator('#siv-compare-output');
+  await expect(messageB.locator('.hex-output').nth(0)).toHaveText('21');
+});
+
+test('the SIV text control makes no false one-byte claim and supports radio keys', async ({ page }) => {
+  await page.goto('.');
+  const same = page.locator('#siv-mode-same');
+  const diff = page.locator('#siv-mode-diff');
+
+  await expect(diff).toHaveText('Change the message');
+  await expect(page.locator('#section-d')).not.toContainText('Change one byte');
+  await same.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(diff).toBeFocused();
+  await expect(diff).toHaveAttribute('aria-checked', 'true');
+  await expect(diff).toHaveAttribute('tabindex', '0');
+  await expect(same).toHaveAttribute('tabindex', '-1');
+  await page.keyboard.press('ArrowDown');
+  await expect(same).toBeFocused();
+  await expect(same).toHaveAttribute('aria-checked', 'true');
+});
+
+test('editing an input retires stale encryption and attack evidence', async ({ page }) => {
+  await page.goto('.');
+  await page.locator('#btn-encrypt').click();
+  await page.locator('#btn-attack').click();
+  await expect(page.locator('#gcm-attack-output')).toContainText('Recovered P₁ ⊕ P₂');
+
+  await page.locator('#msg2').fill('new message after the run');
+  await expect(page.locator('#btn-attack')).toBeDisabled();
+  await expect(page.locator('#btn-attack')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#gcm-output')).toContainText('Inputs changed — encrypt again');
+  await expect(page.locator('#siv-output')).toContainText('Inputs changed — encrypt again');
+  await expect(page.locator('#gcm-output')).not.toContainText('Recovered P₁ ⊕ P₂');
+  await expect(page.locator('#demo-status')).toContainText('Previous encryption and attack evidence was cleared');
+});
+
+test('lesson text scopes nonce lengths, plaintext recovery, and per-scheme nonce draws', async ({ page }) => {
+  await page.goto('.');
+  await expect(page.locator('#section-a')).toContainText('NIST SP 800-38D recommends 96-bit IVs but permits other supported lengths');
+  await expect(page.locator('#section-a')).toContainText('bounded misuse resistance');
+  await expect(page.locator('#section-b > .section-lead')).toContainText('Each construction generates its own nonce pair');
+  await expect(page.locator('#section-c > .section-lead')).toContainText('known or guessed content');
+  await expect(page.locator('.cl-hero-why-text')).toContainText('breaking authenticity and enabling content injection');
+  await expect(page.locator('.cl-hero-why-text')).not.toContainText('handing attackers full plaintext recovery');
+  await expect(page.locator('footer nav[aria-label="Related demos"]')).toHaveCount(1);
+});
+
+test('the safe branch renders two actually distinct nonces for each construction', async ({ page }) => {
+  await page.goto('.');
+  await page.locator('#nonce-toggle-label').click();
+  await expect(page.locator('#same-nonce')).not.toBeChecked();
+  await page.locator('#btn-encrypt').click();
+
+  for (const panel of ['#gcm-output', '#siv-output']) {
+    const nonces = page.locator(`${panel} > .hex-output`);
+    const nonce1 = await nonces.nth(0).textContent();
+    const nonce2 = await nonces.nth(1).textContent();
+    expect(nonce1).toMatch(/^[0-9a-f]{24}$/);
+    expect(nonce2).toMatch(/^[0-9a-f]{24}$/);
+    expect(nonce2).not.toBe(nonce1);
+  }
 });

@@ -96,11 +96,21 @@ let rawKey: Uint8Array | null = null;
 let msg1Text = '';
 let msg2Text = '';
 
-// Shared nonce plumbing: both schemes need a pair of nonces where reuse means
-// nonce2 === nonce1. Centralising it keeps the two schemes provably in sync.
+// Each construction gets its own pair. Within one pair, reuse means
+// nonce2 === nonce1; no claim is made that GCM and GCM-SIV share a numerical
+// nonce value with one another.
 function noncePair(sameNonce: boolean): { nonce1: Uint8Array; nonce2: Uint8Array } {
   const nonce1 = generateNonce();
-  return { nonce1, nonce2: sameNonce ? nonce1 : generateNonce() };
+  if (sameNonce) return { nonce1, nonce2: nonce1 };
+
+  // The safe branch is a teaching invariant, not merely an overwhelmingly
+  // likely outcome of two independent random draws. Retry the negligible
+  // collision case so the "unique nonces" badge always matches the bytes.
+  let nonce2: Uint8Array;
+  do {
+    nonce2 = generateNonce();
+  } while (nonce1.every((byte, index) => byte === nonce2[index]));
+  return { nonce1, nonce2 };
 }
 
 async function doEncrypt(): Promise<void> {
@@ -153,9 +163,28 @@ async function doEncrypt(): Promise<void> {
 
   announce(
     sameNonce
-      ? 'Both messages encrypted with AES-GCM and AES-GCM-SIV using the same nonce. Run Attack is now available.'
-      : 'Both messages encrypted with AES-GCM and AES-GCM-SIV using unique nonces. Run Attack is now available.',
+      ? 'Both messages encrypted under each construction. AES-GCM reused its nonce within its pair, and AES-GCM-SIV separately reused its own nonce within its pair. Run Attack is now available.'
+      : 'Both messages encrypted under each construction. AES-GCM used two unique nonces, and AES-GCM-SIV separately used two unique nonces. Run Attack is now available.',
   );
+}
+
+function invalidateEncryption(): void {
+  const attackBtn = document.getElementById('btn-attack') as HTMLButtonElement;
+  const hadEvidence = gcmResult !== null || sivResult !== null || !attackBtn.disabled;
+
+  gcmResult = null;
+  sivResult = null;
+  rawKey = null;
+  msg1Text = '';
+  msg2Text = '';
+  attackBtn.disabled = true;
+  attackBtn.setAttribute('aria-disabled', 'true');
+
+  if (!hadEvidence) return;
+  const prompt = '<p class="placeholder-text">Inputs changed — encrypt again before running an attack</p>';
+  document.getElementById('gcm-output')!.innerHTML = prompt;
+  document.getElementById('siv-output')!.innerHTML = prompt;
+  announce('Inputs changed. Previous encryption and attack evidence was cleared; encrypt again before running an attack.');
 }
 
 function renderEncryptOutput(): void {
@@ -450,30 +479,28 @@ function initSIVDemo(): void {
 
   // The plaintext -> tag -> IV -> ct chain for one message, as a labelled block.
   function chain(title: string, textValue: string): string {
-    const pt = textToBytes(textValue || ' ');
+    const pt = textToBytes(textValue);
     const { tag, iv, ct1 } = getSIVTagIVForDemo(key, nonce, pt);
+    const visibleHex = (bytes: Uint8Array): string =>
+      bytes.length === 0 ? '(empty — 0 bytes)' : toHex(bytes, 32);
     return `
       <p class="output-label">${title}</p>
-      ${hexBlock('Plaintext (UTF-8 hex)', toHex(pt, 32))}
+      ${hexBlock('Plaintext (UTF-8 hex)', visibleHex(pt))}
       <div class="siv-chain-arrow" aria-hidden="true">↓ POLYVAL, then AES-encrypt</div>
       ${hexBlock('SIV Tag (128-bit)', toHex(tag))}
       <div class="siv-chain-arrow" aria-hidden="true">↓ copy tag, set MSB of last byte → AES-CTR IV</div>
       ${hexBlock('Derived AES-CTR IV', toHex(iv))}
       <div class="siv-chain-arrow" aria-hidden="true">↓ AES-CTR keystream ⊕ plaintext</div>
-      ${hexBlock('First ciphertext block', toHex(ct1))}
+      ${hexBlock('First ciphertext block', visibleHex(ct1))}
     `;
   }
 
-  // Message B for the comparison: identical to A, or A with its last byte
-  // flipped (a genuine one-byte change), so the learner sees the consequence.
+  // Message B is identical to A or visibly changed. This operates on text, not
+  // encoded bytes: appending an ASCII marker is Unicode-safe and avoids claiming
+  // that a JavaScript code-unit edit changed exactly one UTF-8 byte.
   function messageB(a: string): string {
     if (mode === 'same') return a;
-    if (a.length === 0) return 'A';
-    const flipped = a.slice(0, -1);
-    const last = a.charCodeAt(a.length - 1);
-    // Flip to a different printable char deterministically.
-    const alt = String.fromCharCode(last === 33 ? 46 : last - 1);
-    return flipped + alt;
+    return `${a}!`;
   }
 
   function render(): void {
@@ -481,8 +508,8 @@ function initSIVDemo(): void {
     output.innerHTML = chain('Message A', aText);
 
     const bText = messageB(aText);
-    const aData = getSIVTagIVForDemo(key, nonce, textToBytes(aText || ' '));
-    const bData = getSIVTagIVForDemo(key, nonce, textToBytes(bText || ' '));
+    const aData = getSIVTagIVForDemo(key, nonce, textToBytes(aText));
+    const bData = getSIVTagIVForDemo(key, nonce, textToBytes(bText));
     const identical = aText === bText;
 
     let verdict: string;
@@ -517,12 +544,26 @@ function initSIVDemo(): void {
     modeDiff.classList.toggle('is-active', !sameActive);
     modeSame.setAttribute('aria-checked', String(sameActive));
     modeDiff.setAttribute('aria-checked', String(!sameActive));
+    modeSame.tabIndex = sameActive ? 0 : -1;
+    modeDiff.tabIndex = sameActive ? -1 : 0;
     render();
+  }
+
+  function moveMode(event: KeyboardEvent): void {
+    const forwards = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+    const backwards = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    if (!forwards && !backwards) return;
+    event.preventDefault();
+    const next = mode === 'same' ? 'diff' : 'same';
+    setMode(next);
+    (next === 'same' ? modeSame : modeDiff).focus();
   }
 
   input.addEventListener('input', render);
   modeSame.addEventListener('click', () => setMode('same'));
   modeDiff.addEventListener('click', () => setMode('diff'));
+  modeSame.addEventListener('keydown', moveMode);
+  modeDiff.addEventListener('keydown', moveMode);
   render();
 }
 
@@ -535,6 +576,9 @@ function init(): void {
 
   document.getElementById('btn-encrypt')!.addEventListener('click', doEncrypt);
   document.getElementById('btn-attack')!.addEventListener('click', doAttack);
+  document.getElementById('msg1')!.addEventListener('input', invalidateEncryption);
+  document.getElementById('msg2')!.addEventListener('input', invalidateEncryption);
+  document.getElementById('same-nonce')!.addEventListener('change', invalidateEncryption);
 }
 
 init();

@@ -58,7 +58,7 @@ export const NARROW = { width: 380, height: 800 };
  *
  *  3. IT SCANNED ONCE, AFTER THE WHOLE DRIVE. `runDemo()` encrypted, ran the
  *     attack, cancelled both Section C boards and switched the Section D
- *     comparison to "change one byte" — and then `scan()` ran a single axe pass
+ *     comparison to "change the message" — and then `scan()` ran a single axe pass
  *     over whatever was left on screen. Every intermediate state it built was
  *     overwritten before anything measured it, including both Section C boards
  *     in their UNCANCELLED state, which is the state every reader arrives at.
@@ -729,7 +729,7 @@ async function encrypt(page: Page, sameNonce: boolean): Promise<void> {
   await expect(page.locator('#btn-attack')).toBeEnabled();
   await expect(page.locator('#btn-attack')).toHaveAttribute('aria-disabled', 'false');
   await expect(page.locator('#demo-status')).toContainText(
-    sameNonce ? 'using the same nonce' : 'using unique nonces'
+    sameNonce ? 'separately reused its own nonce' : 'separately used two unique nonces'
   );
 }
 
@@ -839,12 +839,37 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   }
 
   // ── Section D: the tag-as-IV comparison, both modes and both edges ──────
-  await page.click('#siv-mode-diff');
+  // This is a roving-tabindex radio group: only the checked radio is a Tab
+  // stop. Reach the second radio with the required arrow-key interaction and
+  // measure its focus indicator in that keyboard-selected state. The boot-time
+  // Tab walk can only measure the initially checked first radio.
+  await page.locator('#siv-mode-same').focus();
+  await page.keyboard.press('ArrowRight');
   await expect(page.locator('#siv-mode-diff')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('#siv-mode-diff')).toBeFocused();
+  const diffRadioFocus = await page.locator('#siv-mode-diff').evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const cls = el.getAttribute('class');
+    return {
+      sel:
+        el.tagName.toLowerCase() +
+        (el.id ? `#${el.id}` : '') +
+        (cls ? `.${cls.trim().split(/\s+/).join('.')}` : ''),
+      width: parseFloat(cs.outlineWidth || '0'),
+      style: cs.outlineStyle,
+      shadow: cs.boxShadow,
+    };
+  });
+  expect(
+    (diffRadioFocus.style !== 'none' && diffRadioFocus.width >= 1) ||
+      diffRadioFocus.shadow !== 'none',
+    `second radio has no visible keyboard focus indicator: ${JSON.stringify(diffRadioFocus)}`
+  ).toBe(true);
+  verifiedFocusRegions.add(diffRadioFocus.sel);
   await expect(page.locator('#siv-compare-output .status-badge.safe')).toBeVisible();
-  await scanAt('SIV comparison: one byte changed, tag and IV diverge (safe verdict)');
+  await scanAt('SIV comparison: message changed, tag and IV diverge (safe verdict)');
 
-  // An empty message is the edge `messageB()` special-cases: B becomes "A", so
+  // An empty message is the edge `messageB()` special-cases: B becomes "!", so
   // the two are still different and the safe verdict holds with an empty A.
   await page.fill('#siv-input', '');
   await expect(page.locator('#siv-compare-output .status-badge.safe')).toBeVisible();
