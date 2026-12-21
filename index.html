@@ -473,7 +473,20 @@
 <p><a style="color:inherit;text-decoration:underline" href="https://csrc.nist.gov/pubs/sp/800/38/d/r1/2prd" target="_blank" rel="noopener noreferrer">NIST’s second pre-draft consultation (1 June 2026)</a> proposes wGCM using a <strong>256-bit-block cipher</strong>. Comments closed 31 July; this is a proposal, not a finalized replacement for GCM.</p>
 <p><strong>AES-128 and AES-256 both have 128-bit blocks.</strong> Changing the AES key length does not implement wGCM. This demo runs its existing AES modes, not Rijndael-256/wGCM. The nonce-reuse experiments and current tag guidance remain applicable to the constructions actually executed here. Reviewed 12 October 2026.</p>
 </section>
-</main>
+</main><!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <ul role="list">
+      <li role="listitem"><strong>GCM specification.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption mode specification for the GCM implementation.</li>
+      <li role="listitem"><strong>AES-GCM-SIV specification.</strong> S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. <a href="https://doi.org/10.17487/RFC8452" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8452</a>. The separate authenticated-encryption construction compared with GCM.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+
 
       <footer>
         <p>Part of the <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a> portfolio</p>

@@ -1,0 +1,18 @@
+[
+  {
+    "label": "GCM specification",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-21",
+    "note": "The authenticated-encryption mode specification for the GCM implementation."
+  },
+  {
+    "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019.",
+    "doi": "10.17487/RFC8452",
+    "catalogId": "CL18990",
+    "checkedUtc": "2026-12-21",
+    "label": "AES-GCM-SIV specification",
+    "note": "The separate authenticated-encryption construction compared with GCM."
+  }
+]

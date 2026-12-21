@@ -1,0 +1,46 @@
+{
+  "checkedUtc": "2026-12-21T12:43:13.105084+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "doi": "10.17487/RFC8452",
+      "crossrefDoi": "10.17487/rfc8452",
+      "title": "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+      "authors": [
+        "S. Gueron",
+        "A. Langley",
+        "Y. Lindell"
+      ],
+      "year": 2019,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8452",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8452",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8452.txt",
+      "catalogId": "CL18990",
+      "catalogRowAtCheck": 44023,
+      "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019."
+    }
+  ]
+}
