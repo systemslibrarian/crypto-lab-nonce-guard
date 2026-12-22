@@ -93,6 +93,8 @@ The live demo now distinguishes the [1 June 2026 wGCM consultation](https://csrc
 
 - **GCM specification.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode specification for the GCM implementation.
 - **AES-GCM-SIV specification.** S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. [doi:10.17487/RFC8452](https://doi.org/10.17487/RFC8452). The separate authenticated-encryption construction compared with GCM.
+- **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications.
+- **Original SIV design paradigm.** Phillip Rogaway, Thomas Shrimpton. A Provable-Security Treatment of the Key-Wrap Problem. EUROCRYPT 2006, LNCS 4004, pp. 373–390, 2006. [doi:10.1007/11761679_23](https://doi.org/10.1007/11761679_23). The original SIV design paradigm is primary background for misuse-resistant authenticated encryption. AES-GCM-SIV is a distinct later construction; RFC 8452 separately defines the concrete mode demonstrated here.
 
 <!-- END GENERATED FURTHER READING -->
 

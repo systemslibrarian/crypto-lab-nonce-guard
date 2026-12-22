@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:43:13.105084+00:00",
+  "checkedUtc": "2026-12-22T03:55:50.497590+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -41,6 +41,84 @@
       "catalogId": "CL18990",
       "catalogRowAtCheck": 44023,
       "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "catalogId": "CL11485",
+      "checkedUtc": "2026-12-22T03:55:50.496140+00:00",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "catalogRowAtCheck": 35051,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/11761679_23",
+      "title": "A Provable-Security Treatment of the Key-Wrap Problem",
+      "authors": [
+        "Phillip Rogaway",
+        "Thomas Shrimpton"
+      ],
+      "editors": [],
+      "year": 2006,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Phillip Rogaway, Thomas Shrimpton. A Provable-Security Treatment of the Key-Wrap Problem. EUROCRYPT 2006, LNCS 4004, pp. 373–390, 2006.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/11761679_23",
+      "catalogId": "EP2006-0221",
+      "checkedUtc": "2026-12-22T03:55:50.497557+00:00",
+      "crossrefDoi": "10.1007/11761679_23",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11761679_23",
+      "primaryMetadataSource": "https://web.cs.ucdavis.edu/~rogaway/papers/keywrap.html",
+      "editionNote": "Published chapter is titled A Provable-Security Treatment of the Key-Wrap Problem. Catalog ePrint 2006/221 uses the longer Deterministic Authenticated-Encryption title adopted after publication; the author history confirms the relationship. No file-equivalence claim.",
+      "catalogRowAtCheck": 12013,
+      "catalogIdentityStatus": "Catalog identifies ePrint 2006/221 under its later Deterministic Authenticated-Encryption title without a DOI. Reading uses the published EUROCRYPT 2006 chapter, titled A Provable-Security Treatment of the Key-Wrap Problem. Author publication history confirms the retitling; no preprint/chapter PDF equivalence is claimed."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:55:50.497585+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The authenticated-encryption mode specification for the GCM implementation."
+      },
+      {
+        "doi": "10.17487/RFC8452",
+        "catalogId": "CL18990",
+        "catalogRowAtCheck": 44023,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The separate authenticated-encryption construction compared with GCM."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "catalogId": "CL11485",
+        "catalogRowAtCheck": 35051,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications."
+      },
+      {
+        "doi": "10.1007/11761679_23",
+        "catalogId": "EP2006-0221",
+        "catalogRowAtCheck": 12013,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog identifies ePrint 2006/221 under its later Deterministic Authenticated-Encryption title without a DOI. Reading uses the published EUROCRYPT 2006 chapter, titled A Provable-Security Treatment of the Key-Wrap Problem. Author publication history confirms the retitling; no preprint/chapter PDF equivalence is claimed.",
+        "selectionReason": "The original SIV design paradigm is primary background for misuse-resistant authenticated encryption. AES-GCM-SIV is a distinct later construction; RFC 8452 separately defines the concrete mode demonstrated here."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog DOI readings for format-preserving encryption, nonce-misuse-resistant authenticated encryption and curve implementations. Defining standards and original construction publications selected for explicit layers. Historical or adjacent designs are identified; no cryptanalytic research, hardness assessment or new scientific acceptance credit."
 }
