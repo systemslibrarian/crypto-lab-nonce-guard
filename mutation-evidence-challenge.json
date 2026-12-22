@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T04:17:40.121Z",
+  "testFile": "src/challenge/nonce-reuse-forgery.test.ts",
+  "sourceSha256": "ba3db861ef207d27933e8f7a25203e63ea7ab37bce150b0726c3583f679ebdcc",
+  "baselineArtifactSha256": "03ab80dd8757208a7addba1358b23636b6510114645118552a67d13e6eae2706",
+  "restoredArtifactSha256": "03ab80dd8757208a7addba1358b23636b6510114645118552a67d13e6eae2706",
+  "mutations": [
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "1e698ec1e5a540e92522326678f6cdd587bcd12743762243945c8a671e60b1f6",
+      "failedTest": "is won exactly when the receiver of the exercise accepts the ciphertext and tag"
+    },
+    {
+      "name": "a refused answer counts as accepted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "1ec01355a0dceb2dcb517d33d63b34e9f215fa87ec30f8d28d83f14ec0308d5c",
+      "failedTest": "is won exactly when the receiver of the exercise accepts the ciphertext and tag"
+    },
+    {
+      "name": "the AES-GCM-SIV answers are judged by AES-GCM",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "a01e12c4880ce7f7d33914e0d64e7547386bd9f9ebd739e7dc5843eca66a7ce3",
+      "failedTest": "is won exactly when the receiver of the exercise accepts the ciphertext and tag"
+    },
+    {
+      "name": "the AES-GCM answers are judged by AES-GCM-SIV",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "b9f4fb9dec227c73a84ea5aa4f300322236a259512a672abb25801acc80a7b83",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the receiver checks the tag under another nonce",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "bc465604cc11a428626835850000b52c93ff71b8b802d5d08ae9c69284fa9f14",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the AES-GCM-SIV receiver checks the tag under another nonce",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "23d5dab05734b8397ff6168bc6fa3e9ddaa605b92e285a0c73c8338f65b5a288",
+      "failedTest": "is won exactly when the receiver of the exercise accepts the ciphertext and tag"
+    },
+    {
+      "name": "the receiver reads the tag backwards",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "b0ea6891565224fc48434bd71c78ced74ab6f887e5149a2ef1e4cc1b132e6400",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the receiver sees only the first block of the ciphertext",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "b00332c3c7b5106d766b8ef3c9bf4dc2ec6bc299f59460aa43ffb92b8ba5c12d",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the AES-GCM exercise seals with AES-GCM-SIV",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "b4804fbacbdbbf5fdb15c4e98a90ad1909932730175be65b834d98370e32b5f8",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the AES-GCM-SIV exercise seals with AES-GCM",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "7c098c8951a43e884d32a742c239b26604609691bcb09545dc505d0ae942246b",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the second message gets its own nonce",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "0e163b1af662483045e26440fe8e3b260067d9dabc64e11a7692f5b8e7dd8fbd",
+      "failedTest": "is won by the worked attack against AES-GCM, and never by the control or against AES-GCM-SIV"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "7e55259eb00f9ea7ec79258608714d0d3178a76f9917c725745b7ce4126e833a",
+      "failedTest": "makes a new key, nonce and two new messages for every game, and seals both under one nonce"
+    },
+    {
+      "name": "every game has the same nonce",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "ef8dab1f18508436eb0fe07518e780f40f183c38733a36ce03df5c0d0da9e5c5",
+      "failedTest": "makes a new key, nonce and two new messages for every game, and seals both under one nonce"
+    },
+    {
+      "name": "every game has the same first message",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "27bb6fb488df910a434f1c6b0f3041a39d8e89c8bee2bcb75fcd2eef293d6124",
+      "failedTest": "makes a new key, nonce and two new messages for every game, and seals both under one nonce"
+    },
+    {
+      "name": "every game has the same second message",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "2aca6d2e13d276414911ad9a6372a8c18590cc8b12b467d2c538fa671b9ba2b0",
+      "failedTest": "makes a new key, nonce and two new messages for every game, and seals both under one nonce"
+    },
+    {
+      "name": "the messages are longer than one block",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "7d1aa46742754f37f973568380cf6bfb4d20b7a0dc62f32f658e4b297834c4c3",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() seals two new messages on every call",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "4a4dc61c6296114f20e61651fcfa411fa2844aca83a0d9ae55809e112655add6",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() draws on a budget of zero",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "d40eae1fd7d9a5801083324ceef69ec191682533c4b5e66e50e9074c0c8ac53f",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() shows another nonce",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "23b9950d438690dc52369941b2588f408dd4722ea4dd9d30ea4b210a65466cdd",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() shows the first message instead of its ciphertext",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "1392e4781948f5ad631e66eed7eea13a9875855e2befd7e613f3984ea150d930",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() shows the second tag twice",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "ea6de47c251bd87b5de458c3dd3c945202d818217ccff92a7f3c1c24d66b1236",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() shows the first ciphertext twice",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "17bcb5343555a7ccfea666832d7ef08f35c18e16488860abee1cfa5e5f33c6d4",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() shows the first tag twice",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "f4a0b20f426aad7456f8d889956bac142cc305ff4bc5f6990afee49c95182b39",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "info() also shows the key",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "0ba1089a8105f4b8cb67583b44e99616b25ee806d7cb4664c4f67110b34edf72",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "6fba7f423134cf4caf55459b3e52aa60a9d8709149e672b453bcc0c89947a5c5",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "d8f3bd4692ea3024db1ef1936863b2173167482af98d28fc3318193da62e47e8",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "41577eb7d3d6592cc0a1339ad1436dfe042e3efb241ea445270c0cff4f93e67e",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "one bytes value gets the general message",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "d7f9dc633aa99f0b7265229a15fe5603e65b8b9b1e3af5fc73cb30913107e997",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an extra key in the answer is ignored",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "ebb0135fee4e7e76f25e4eae7a4119427448f817a484747b1c73042a3eced68b",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer without a ciphertext passes the shape check",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "1fc193ab5df95b2fd862a333f2be309dde1c8e6e6237c53b5bfcabe439bf3075",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer without a tag passes the shape check",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "3509716bc99a5e41271392305ebe6e1f4a53477aab54759a183a317ffe368537",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the ciphertext may be text",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "6a2885dcdf08860aaba6500706ef0df4c9a2219d9e67389208d3b5bed676ad2d",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the tag may be text",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "817265441e659b5bc01084397ccc0a3d8af2c8f784102856edddcd3c84cdbd67",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer ciphertext is accepted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "425a2c2e54f891bf3bac7f1c9534b5ac1a7f66173dbac7d83d64abe5af56ed32",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a shorter ciphertext is accepted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "cc8c9acad1e775ba7392995d6aa4f75a0a0f6c48295f40f58ac4fe4adaafa743",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer tag is accepted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "e13a3e379c3fb694cce542a53be5d7ba2aa81f788870a58782ab1a3e53bf401c",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the tag may have another length",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "e895e3418b9b51e568bc8ba2f3981ed7a5cde574c9bd6092e889cdc2765326a0",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "the forged ciphertext may have one block",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "29ae8709608b76a179fd131bbdf4bc1e553c3eaf40da92e28d5464b54659baae",
+      "failedTest": "pins the free info calls, the lengths and exactly the public values info() discloses"
+    },
+    {
+      "name": "the tag length is not checked",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "ca0989cf08613977a38b0fee1791b3585ce9e2808bc376cfc2a979773d409554",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a lost AES-GCM game names the wrong H",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "6d483d295ea9f393f750ccbe540bd96b3f627ed308be28d1a3575fa5a5903772",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "a won game is described as a refusal",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "37f42c65667e5790b947af70e5c3ab6078e750892c327f882afbda79a3f70e85",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "an AES-GCM-SIV refusal gets the AES-GCM explanation",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "3e7e91739f203fcfbc12764e394b77c7d288f7c68c62a86ac354705bca303119",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "H is not AES of the zero block",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "c30a5b612d4fde548b683847fda84392ccf54473436c1f916a43ffdcf3915998",
+      "failedTest": "reproduces the OpenSSL and RFC 8452 values, and judges the fixture as they require"
+    },
+    {
+      "name": "the record forgets what the receiver decrypted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "f62d3c6e5b1082add08d264f1bd30e56e47743502453ca77dbb04ad06b5bc815",
+      "failedTest": "records the receiver decision with the result"
+    },
+    {
+      "name": "the record shows the ciphertext as the tag",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "87c1c612a98f9028d6a26a75573932e49e27daa36be5a387dc051dfb828bc8a2",
+      "failedTest": "records the receiver decision with the result"
+    },
+    {
+      "name": "the record names the wrong exercise",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "834571737fef323e4cb5bef44c7914cd3f810f420791638d4831bb3aed498d48",
+      "failedTest": "records the receiver decision with the result"
+    },
+    {
+      "name": "the AES-GCM-SIV record also names an H",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "745592aa64540faa7d3516cf9372e2383ca02e289350fab544296a2eb99c4fa4",
+      "failedTest": "records the receiver decision with the result"
+    },
+    {
+      "name": "the record calls every answer accepted",
+      "file": "src/challenge/nonce-reuse-forgery.ts",
+      "artifactSha256": "e82a3d2eefb993f63e6c92b5f319762d461b7de658c9d5ee49499c849fba8d91",
+      "failedTest": "records the receiver decision with the result"
+    }
+  ],
+  "allKilled": true
+}

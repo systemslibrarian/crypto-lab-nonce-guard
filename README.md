@@ -7,6 +7,8 @@
 
 crypto-lab-nonce-guard is a browser-based comparison of AES-GCM (NIST SP 800-38D) and AES-GCM-SIV (RFC 8452) focused on nonce misuse resistance. Both are authenticated encryption schemes producing a ciphertext and authentication tag. AES-GCM requires strict nonce uniqueness — reusing a nonce allows an attacker to recover the XOR of two plaintexts and algebraically recover the GHASH authentication key, enabling tag forgery. AES-GCM-SIV derives a synthetic IV from the plaintext, associated data, key, and nonce. It provides nonce misuse resistance under RFC 8452's security assumptions and usage bounds, rather than GCM's catastrophic reuse behavior. Repeating identical full inputs reproduces the tag, IV, keystream, and ciphertext; ciphertext length and this equality remain visible. The security model is symmetric AEAD with a 256-bit key.
 
+In the **Challenge**, students write the nonce-reuse forgery themselves in Python, measure how often the AES-GCM receiver accepts it, and then run the same program against AES-GCM-SIV, where it fails.
+
 ## When to Use It
 
 - **Use AES-GCM when nonce uniqueness is strictly guaranteed** (sequential counter, single encryptor) and FIPS compliance is required — it is faster and universally supported.
@@ -37,8 +39,43 @@ The page is ordered so you **break the scheme before you meet the math**: click 
 3. **C — Why It Breaks.** The algebra behind what you just witnessed, with two **cancellation animations**: Level 1 shows the shared keystream fading out of `C1 ⊕ C2` to leave `P1 ⊕ P2`; Level 2 shows the shared mask fading out of `tag1 ⊕ tag2` to leave a pure equation in `H`. Heavy terms (GHASH, mask, GF(2¹²⁸)) get a one-line intuition gloss. An honest note states the two scope limits of the in-browser solver: the known-plaintext assumption behind the forged ciphertext, and the 512-byte cap on the root search.
 4. **D — SIV: Misuse Resistance and Its Limits.** The RFC 8452 synthetic-IV construction, why the direct GCM tag-cancellation equation does not transfer to AES-encrypted POLYVAL outputs, and an **interactive tag-as-IV panel**: type a message and compare plaintext → SIV tag → derived AES-CTR IV → first ciphertext block. A "send the same message twice" vs "change the message" toggle illustrates deterministic equality for repeated full inputs, including the RFC's valid zero-length plaintext case.
 5. **E — When to Use Which.** Side-by-side comparison table, three decision scenarios, and an honest list of AES-GCM-SIV's limitations (no FIPS approval, no online encryption, two passes).
+6. **Challenge — Forge a ciphertext after nonce reuse.** Students write the Level 2 attack in Python in the page and count how often the receiver accepts their forgery, first under AES-GCM and then under AES-GCM-SIV. See [Challenge](#challenge-forge-an-aes-gcm-ciphertext-in-python) below.
 
 The field arithmetic, GHASH, key-recovery, and forgery are covered by unit tests (`npm test`): the GF(2¹²⁸) implementation is cross-checked against `@noble/ciphers`' GHASH, and the attack tests assert `H` is recovered exactly and that a forged tag is accepted by the real primitive while a random tag is rejected.
+
+## Challenge: Forge an AES-GCM Ciphertext in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-nonce-guard/#challenge) lets
+students write and run Python in the page. It has two exercises at intermediate level.
+
+| Exercise | How the sender sealed the two messages | What the program returns |
+| --- | --- | --- |
+| Forge an AES-GCM ciphertext after nonce reuse | AES-GCM, one key and the same nonce twice | a new 32-byte ciphertext and its 16-byte tag |
+| Run the same attack against AES-GCM-SIV | AES-GCM-SIV, one key and the same nonce twice | the same; here no program should win |
+
+Every game makes a new 256-bit key, a new nonce and two new 16-byte messages, and seals both
+messages under that key with the same nonce, using this lab's own `encryptGCMNoble` and
+`encryptSIV`. The program calls `oracle.info()` (free, at most 8 times per game) and receives only
+the nonce, the two ciphertexts and the two tags. It returns `ciphertext, tag`.
+
+A game is won when the receiver accepts the answer: the real AES-GCM or AES-GCM-SIV decryption
+from `@noble/ciphers`, under the game's key and nonce. The ciphertext must be exactly 32 bytes,
+so it is never one the sender sent. A wrong length, a wrong return type, an exception or a
+timeout stops the run as an error and is never counted as a win.
+
+Predicted results, which the tests confirm: the worked solution cancels the shared mask, solves
+`t₁ ⊕ t₂ = (c₁ ⊕ c₂)·H²` for `H`, recovers the mask and wins every AES-GCM game. The starter wins
+none, and neither does the solution without its square root. The same solution wins no
+AES-GCM-SIV game, because there each tag is an AES encryption of a POLYVAL value and no shared mask
+cancels. The result is about this lab's messages with a nonce reused on purpose, not about AES-GCM
+used with unique nonces.
+
+The rules of the game are in `src/challenge/nonce-reuse-forgery.ts`. Python runs in the browser
+with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `nonce-guard-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/),
+with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -68,6 +105,29 @@ cd crypto-lab-nonce-guard
 npm install
 npm run dev
 ```
+
+## Build & Verify
+
+```bash
+npm test                          # unit tests and the Python kit tests
+npm run build                     # type check and production build
+npm run test:a11y                 # browser, accessibility and Challenge tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **44 unit tests**, 8 of them for the Challenge. They include the published AES-GCM-SIV vectors of
+  RFC 8452, Appendix C.2, and its GHASH example from Appendix A.
+- **10 tests for the Python kit**, which has its own separate Python version of AES-GCM, AES-GCM-SIV
+  and the game.
+- **28 browser tests**. They run real Python in the page, and the accessibility gate scans the panel
+  after a finished run and after an error.
+- **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/nonce-reuse-forgery.json` holds the values that the page and the kit must both
+judge in the same way. They were made with OpenSSL through Python's `cryptography` package and
+taken from RFC 8452, not from this lab's code.
 
 ## Related Demos
 

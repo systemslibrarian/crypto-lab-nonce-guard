@@ -150,6 +150,7 @@
         </aside>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light mode">🌙</button>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <nav aria-label="Page sections">
         <a href="#section-a">What is a Nonce?</a>
@@ -157,6 +158,7 @@
         <a href="#section-c">Why It Breaks</a>
         <a href="#section-d">SIV: Misuse Resistance and Its Limits</a>
         <a href="#section-e">When to Use Which</a>
+        <a href="#challenge">Challenge</a>
       </nav>
 
       <main id="main" tabindex="-1">
@@ -473,7 +475,9 @@
 <p><a style="color:inherit;text-decoration:underline" href="https://csrc.nist.gov/pubs/sp/800/38/d/r1/2prd" target="_blank" rel="noopener noreferrer">NIST’s second pre-draft consultation (1 June 2026)</a> proposes wGCM using a <strong>256-bit-block cipher</strong>. Comments closed 31 July; this is a proposal, not a finalized replacement for GCM.</p>
 <p><strong>AES-128 and AES-256 both have 128-bit blocks.</strong> Changing the AES key length does not implement wGCM. This demo runs its existing AES modes, not Rijndael-256/wGCM. The nonce-reuse experiments and current tag guidance remain applicable to the constructions actually executed here. Reviewed 12 October 2026.</p>
 </section>
-</main><!-- BEGIN GENERATED FURTHER READING -->
+</main>
+<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+<!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>

@@ -13,6 +13,7 @@ import {
   runForbiddenAttack,
   LEVEL2_MAX_CT_BYTES,
 } from './crypto.ts';
+import { mountNonceGuardChallenge } from './student-challenge.ts';
 
 /** Escape learner-influenced text before it reaches innerHTML. */
 function escapeHtml(s: string): string {
@@ -583,3 +584,16 @@ function init(): void {
 
 init();
 
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountNonceGuardChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}

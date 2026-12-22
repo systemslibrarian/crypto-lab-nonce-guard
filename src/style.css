@@ -1169,6 +1169,61 @@ footer nav a {
   }
 }
 
+/* --- Student Challenge (the shared panel brings its own stylesheet) --- */
+.cl-hero + .challenge-callout {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--surface-alt);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-alt);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--surface-alt);
+  --student-ok: var(--status-safe-text);
+  --student-ok-bg: color-mix(in srgb, var(--status-safe) 15%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--status-warning-text);
+  --student-warning-bg: color-mix(in srgb, var(--status-warning) 15%, var(--surface));
+  --student-alarm: var(--status-broken-text);
+  --student-alarm-bg: color-mix(in srgb, var(--status-broken) 15%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* A card like the sections above it, inside the same page column. */
+  margin: 0 0 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  /* Keep the heading below the sticky top bar when a link opens the panel. */
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 480px) {
+  #challenge { padding: 1rem; }
+}
+/* The page styles every <code> as an inline chip. Inside the panel's code boxes and game transcript that adds a second box. */
+#challenge :is(pre, .student-query) code { padding: 0; background: none; border-radius: 0; }
+/* A game's result can name 32 bytes in hex, one long word. Let it wrap on a phone. */
+#challenge .verdict :is(strong, p) { overflow-wrap: anywhere; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

@@ -244,7 +244,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The Challenge runs Python in a sandboxed frame, where localStorage throws. Act in the top frame only.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -258,8 +262,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // Both loops the old gate ran were over empty sets. Asserted, not assumed, so
   // that adding either construct fails here instead of silently reintroducing
   // the force-reveal problem this gate exists to remove.
-  await expect(page.locator('details')).toHaveCount(0);
-  await expect(page.locator('[hidden]')).toHaveCount(0);
+  // The Challenge panel brings its own disclosures and hidden parts; the drive below opens them
+  // the way a reader does, so these two counts are about the lab's own exhibits.
+  await expect(page.locator('details:not(#challenge *)')).toHaveCount(0);
+  await expect(page.locator('[hidden]:not(#challenge *)')).toHaveCount(0);
 
   // Everything below is mounted by `src/main.ts`; a navigation that resolves
   // proves none of it ran.
@@ -971,4 +977,39 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#gcm-attack-output')).toContainText('NOT RUN');
   await expect(page.locator('#gcm-attack-output')).toContainText('MESSAGE 2 PARTIALLY RECOVERED');
   await scanAt('messages past the 512-byte cap: Level 2 declines rather than pretending');
+
+  // ── The Challenge: every folded part open, once with a finished batch and once with a run
+  // that stopped on an error. The worked program prints nothing, so the output box stays closed.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  // Opening the solution shows a scrollable code box with tabindex="0". Reach it with a real Tab
+  // from the control in front of it and measure its focus indicator, as the boot-time walk does.
+  const workedCode = page.locator('#student-worked > pre.student-reference-code');
+  await page.locator('#student-worked summary').focus();
+  await page.keyboard.press('Tab');
+  await expect(workedCode).toBeFocused();
+  const workedFocus = await workedCode.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const cls = el.getAttribute('class');
+    return {
+      sel: el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + (cls ? `.${cls.trim().split(/\s+/).join('.')}` : ''),
+      width: parseFloat(cs.outlineWidth || '0'),
+      style: cs.outlineStyle,
+      shadow: cs.boxShadow,
+    };
+  });
+  expect(
+    (workedFocus.style !== 'none' && workedFocus.width >= 1) || workedFocus.shadow !== 'none',
+    `worked code box has no visible keyboard focus indicator: ${JSON.stringify(workedFocus)}`
+  ).toBe(true);
+  verifiedFocusRegions.add(workedFocus.sel);
+
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result: the worked forgery won every game');
+  await page.locator('#student-code').fill('def forge(oracle) -> tuple[bytes, bytes]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error: a run that stopped on an exception');
 }
