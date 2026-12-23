@@ -1,0 +1,7 @@
+[
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
+  { "id": "mac-race", "title": "MAC Race" },
+  { "id": "ascon", "title": "Ascon" },
+  { "id": "padding-oracle", "title": "Padding Oracle" }
+]

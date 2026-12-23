@@ -80,6 +80,60 @@
       "editionNote": "Published chapter is titled A Provable-Security Treatment of the Key-Wrap Problem. Catalog ePrint 2006/221 uses the longer Deterministic Authenticated-Encryption title adopted after publication; the author history confirms the relationship. No file-equivalence claim.",
       "catalogRowAtCheck": 12013,
       "catalogIdentityStatus": "Catalog identifies ePrint 2006/221 under its later Deterministic Authenticated-Encryption title without a DOI. Reading uses the published EUROCRYPT 2006 chapter, titled A Provable-Security Treatment of the Key-Wrap Problem. Author publication history confirms the retitling; no preprint/chapter PDF equivalence is claimed."
+    },
+    {
+      "doi": "10.1007/978-3-540-85174-5_9",
+      "title": "Key-Recovery Attacks on Universal Hash Function Based MAC Algorithms",
+      "authors": [
+        "Helena Handschuh",
+        "Bart Preneel"
+      ],
+      "year": 2008,
+      "venue": "Advances in Cryptology – CRYPTO 2008, LNCS 5157",
+      "publisher": "Springer Science+Business Media",
+      "pages": "144-161",
+      "officialSource": "https://doi.org/10.1007/978-3-540-85174-5_9",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-85174-5_9",
+      "catalogId": "CL13235",
+      "citation": "Helena Handschuh, Bart Preneel. Key-Recovery Attacks on Universal Hash Function Based MAC Algorithms. Advances in Cryptology – CRYPTO 2008, LNCS 5157, pp. 144–161, 2008.",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract for this work; the note stays at what the title states and at the lab's own Section C2. Title, year and first author match catalog row CL13235."
+    },
+    {
+      "doi": "10.1145/2810103.2813613",
+      "title": "GCM-SIV: Full Nonce Misuse-Resistant Authenticated Encryption at Under One Cycle per Byte",
+      "authors": [
+        "Shay Gueron",
+        "Yehuda Lindell"
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS 2015)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "109-119",
+      "officialSource": "https://doi.org/10.1145/2810103.2813613",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813613",
+      "catalogId": "CL391",
+      "citation": "Shay Gueron, Yehuda Lindell. GCM-SIV: Full Nonce Misuse-Resistant Authenticated Encryption at Under One Cycle per Byte. Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 109–119, 2015.",
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL391 records the IACR ePrint 2015/102 version without a DOI; title, year and first author match, and the published CCS 2015 version's DOI is cited. Note checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.46586/tosc.v2017.i4.240-267",
+      "title": "Reconsidering the Security Bound of AES-GCM-SIV",
+      "authors": [
+        "Tetsu Iwata",
+        "Yannick Seurin"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology 2017(4)",
+      "publisher": "Ruhr University Bochum",
+      "pages": "240-267",
+      "officialSource": "https://doi.org/10.46586/tosc.v2017.i4.240-267",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i4.240-267",
+      "catalogId": "CL012",
+      "citation": "Tetsu Iwata, Yannick Seurin. Reconsidering the Security Bound of AES-GCM-SIV. IACR Transactions on Symmetric Cryptology 2017(4), pp. 240–267, 2017.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, year, first author and DOI match catalog row CL012. Note checked against the OpenAlex abstract."
     }
   ],
   "catalogSelection": {

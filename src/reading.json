@@ -8,20 +8,23 @@
     "note": "The authenticated-encryption mode specification for the GCM implementation."
   },
   {
-    "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019.",
-    "doi": "10.17487/RFC8452",
-    "catalogId": "CL18990",
-    "checkedUtc": "2026-12-21",
-    "label": "AES-GCM-SIV specification",
-    "note": "The separate authenticated-encryption construction compared with GCM."
+    "label": "Nonce reuse in deployed AES-GCM",
+    "citation": "Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2016/475",
+    "linkLabel": "IACR ePrint 2016/475",
+    "noDoiReason": "The USENIX WOOT 2016 paper has no DOI; OpenAlex (W2488274487) lists only a later Zenodo deposit DOI, so the IACR ePrint version that the Master Catalog row records is linked.",
+    "catalogId": "CL230",
+    "checkedUtc": "2026-12-23",
+    "note": "An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections, and a proof of concept injects content into such sessions: the study the page's opening cites, and the Level 2 forgery of Section B and the Challenge in a real protocol."
   },
   {
-    "label": "AES block-cipher component",
-    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
-    "doi": "10.6028/NIST.FIPS.197-upd1",
-    "catalogId": "CL11485",
-    "checkedUtc": "2026-12-22",
-    "note": "Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications."
+    "label": "Key recovery for universal-hash MACs",
+    "citation": "Helena Handschuh, Bart Preneel. Key-Recovery Attacks on Universal Hash Function Based MAC Algorithms. Advances in Cryptology – CRYPTO 2008, LNCS 5157, pp. 144–161, 2008.",
+    "doi": "10.1007/978-3-540-85174-5_9",
+    "catalogId": "CL13235",
+    "checkedUtc": "2026-12-23",
+    "note": "Key-recovery attacks on message authentication codes built from universal hash functions, the family that GCM's GHASH belongs to: background for Section C2, where the lab recovers the GHASH key H and forges a tag, and for the Challenge, which asks for the same forgery."
   },
   {
     "label": "Original SIV design paradigm",
@@ -30,5 +33,37 @@
     "catalogId": "EP2006-0221",
     "checkedUtc": "2026-12-22",
     "note": "The original SIV design paradigm is primary background for misuse-resistant authenticated encryption. AES-GCM-SIV is a distinct later construction; RFC 8452 separately defines the concrete mode demonstrated here."
+  },
+  {
+    "label": "Original GCM-SIV paper",
+    "citation": "Shay Gueron, Yehuda Lindell. GCM-SIV: Full Nonce Misuse-Resistant Authenticated Encryption at Under One Cycle per Byte. Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 109–119, 2015.",
+    "doi": "10.1145/2810103.2813613",
+    "catalogId": "CL391",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces GCM-SIV, which puts GCM's building blocks into the SIV paradigm so that encrypting the same message twice under one nonce only shows that it repeated, while different messages keep full security, with a security proof and AES-NI timings. RFC 8452's AES-GCM-SIV, the construction of Section D and of the Challenge's second exercise, builds on this design."
+  },
+  {
+    "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019.",
+    "doi": "10.17487/RFC8452",
+    "catalogId": "CL18990",
+    "checkedUtc": "2026-12-21",
+    "label": "AES-GCM-SIV specification",
+    "note": "The separate authenticated-encryption construction compared with GCM."
+  },
+  {
+    "label": "Security bound of AES-GCM-SIV",
+    "citation": "Tetsu Iwata, Yannick Seurin. Reconsidering the Security Bound of AES-GCM-SIV. IACR Transactions on Symmetric Cryptology 2017(4), pp. 240–267, 2017.",
+    "doi": "10.46586/tosc.v2017.i4.240-267",
+    "catalogId": "CL012",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that an earlier security analysis of AES-GCM-SIV was incorrect and too optimistic, corrects the bound and re-assesses the guarantees for various parameters: why Section E3 calls AES-GCM-SIV's misuse resistance bounded, a bound this lab does not measure."
+  },
+  {
+    "label": "AES block-cipher component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications."
   }
 ]

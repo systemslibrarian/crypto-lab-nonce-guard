@@ -239,7 +239,7 @@ test('lesson text scopes nonce lengths, plaintext recovery, and per-scheme nonce
   await expect(page.locator('#section-c > .section-lead')).toContainText('known or guessed content');
   await expect(page.locator('.cl-hero-why-text')).toContainText('breaking authenticity and enabling content injection');
   await expect(page.locator('.cl-hero-why-text')).not.toContainText('handing attackers full plaintext recovery');
-  await expect(page.locator('footer nav[aria-label="Related demos"]')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { name: 'Related demos' })).toHaveCount(1);
 });
 
 test('the safe branch renders two actually distinct nonces for each construction', async ({ page }) => {

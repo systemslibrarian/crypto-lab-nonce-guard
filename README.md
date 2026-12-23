@@ -129,20 +129,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 judge in the same way. They were made with OpenSSL through Python's `cryptography` package and
 taken from RFC 8452, not from this lab's code.
 
-## Related Demos
-
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — ECB, CBC, CTR, and GCM modes side by side.
-- [crypto-lab-chacha20-stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) — ARX stream cipher with its own nonce-reuse demo.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, Poly1305, and GHASH authentication compared.
-- [crypto-lab-ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) — standardized lightweight AEAD for constrained devices.
-- [crypto-lab-padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) — another AEAD/mode misuse attack (CBC padding oracle).
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Wider-block proposal
 
 The live demo now distinguishes the [1 June 2026 wGCM consultation](https://csrc.nist.gov/pubs/sp/800/38/d/r1/2prd) from finalized GCM and AES key-size selection. It does not implement wGCM.
@@ -151,11 +137,35 @@ The live demo now distinguishes the [1 June 2026 wGCM consultation](https://csrc
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **GCM specification.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode specification for the GCM implementation.
-- **AES-GCM-SIV specification.** S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. [doi:10.17487/RFC8452](https://doi.org/10.17487/RFC8452). The separate authenticated-encryption construction compared with GCM.
-- **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications.
+- **Nonce reuse in deployed AES-GCM.** Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016. [IACR ePrint 2016/475](https://eprint.iacr.org/2016/475). An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections, and a proof of concept injects content into such sessions: the study the page's opening cites, and the Level 2 forgery of Section B and the Challenge in a real protocol.
+- **Key recovery for universal-hash MACs.** Helena Handschuh, Bart Preneel. Key-Recovery Attacks on Universal Hash Function Based MAC Algorithms. Advances in Cryptology – CRYPTO 2008, LNCS 5157, pp. 144–161, 2008. [doi:10.1007/978-3-540-85174-5_9](https://doi.org/10.1007/978-3-540-85174-5_9). Key-recovery attacks on message authentication codes built from universal hash functions, the family that GCM's GHASH belongs to: background for Section C2, where the lab recovers the GHASH key H and forges a tag, and for the Challenge, which asks for the same forgery.
 - **Original SIV design paradigm.** Phillip Rogaway, Thomas Shrimpton. A Provable-Security Treatment of the Key-Wrap Problem. EUROCRYPT 2006, LNCS 4004, pp. 373–390, 2006. [doi:10.1007/11761679_23](https://doi.org/10.1007/11761679_23). The original SIV design paradigm is primary background for misuse-resistant authenticated encryption. AES-GCM-SIV is a distinct later construction; RFC 8452 separately defines the concrete mode demonstrated here.
+- **Original GCM-SIV paper.** Shay Gueron, Yehuda Lindell. GCM-SIV: Full Nonce Misuse-Resistant Authenticated Encryption at Under One Cycle per Byte. Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 109–119, 2015. [doi:10.1145/2810103.2813613](https://doi.org/10.1145/2810103.2813613). Introduces GCM-SIV, which puts GCM's building blocks into the SIV paradigm so that encrypting the same message twice under one nonce only shows that it repeated, while different messages keep full security, with a security proof and AES-NI timings. RFC 8452's AES-GCM-SIV, the construction of Section D and of the Challenge's second exercise, builds on this design.
+- **AES-GCM-SIV specification.** S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. [doi:10.17487/RFC8452](https://doi.org/10.17487/RFC8452). The separate authenticated-encryption construction compared with GCM.
+- **Security bound of AES-GCM-SIV.** Tetsu Iwata, Yannick Seurin. Reconsidering the Security Bound of AES-GCM-SIV. IACR Transactions on Symmetric Cryptology 2017(4), pp. 240–267, 2017. [doi:10.46586/tosc.v2017.i4.240-267](https://doi.org/10.46586/tosc.v2017.i4.240-267). Shows that an earlier security analysis of AES-GCM-SIV was incorrect and too optimistic, corrects the bound and re-assesses the guarantees for various parameters: why Section E3 calls AES-GCM-SIV's misuse resistance bounded, a bound this lab does not measure.
+- **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+- [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/)
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
