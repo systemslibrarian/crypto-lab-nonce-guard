@@ -56,7 +56,7 @@
     "doi": "10.46586/tosc.v2017.i4.240-267",
     "catalogId": "CL012",
     "checkedUtc": "2026-12-23",
-    "note": "Shows that an earlier security analysis of AES-GCM-SIV was incorrect and too optimistic, corrects the bound and re-assesses the guarantees for various parameters: why Section E3 calls AES-GCM-SIV's misuse resistance bounded, a bound this lab does not measure."
+    "note": "Shows that an earlier security analysis of AES-GCM-SIV was incorrect and too optimistic, corrects the bound and re-assesses the guarantees for various parameters: background for Section E3, which calls AES-GCM-SIV's misuse resistance bounded and does not measure that bound."
   },
   {
     "label": "AES block-cipher component",

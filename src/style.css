@@ -1208,6 +1208,9 @@ a:hover {
 /* The page styles every <code> as an inline chip. Inside the panel's code boxes and game transcript that adds a second box. */
 #challenge :is(pre, .student-query) code { padding: 0; background: none; border-radius: 0; }
 #challenge pre code { font-size: inherit; }
+/* A closed <details> in the panel shows only its summary. Take the rest out of layout as well, so the browser does not
+   report the folded worked solution as a box below the end of the page (the panel is the last exhibit). */
+#challenge details:not([open]) > :not(summary) { display: none; }
 /* Many code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 /* A game's result can name 32 bytes in hex, one long word. Let it wrap on a phone. */
