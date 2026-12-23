@@ -89,8 +89,9 @@ test.describe('Python Challenge, this lab', () => {
     await expect(reference).not.toContainText('Return shapes:');
     await expect(reference).not.toContainText("return {'ciphertext': c}");
 
-    const menu = page.locator('nav[aria-label="Page sections"] a');
-    await expect(menu.last()).toHaveText('Challenge');
+    // The exhibit strip; each cell's number is aria-hidden, so the link is named by its title alone.
+    const menu = page.getByRole('navigation', { name: 'Exhibits' }).getByRole('link');
+    await expect(menu.last()).toHaveAccessibleName('Challenge');
     await menu.last().click();
     await expect(page).toHaveURL(/#challenge$/);
     // The heading stands below the sticky site header, not behind it.

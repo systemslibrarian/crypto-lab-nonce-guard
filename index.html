@@ -152,13 +152,15 @@
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
-      <nav aria-label="Page sections">
-        <a href="#section-a">What is a Nonce?</a>
-        <a href="#section-b">See It Break (Live)</a>
-        <a href="#section-c">Why It Breaks</a>
-        <a href="#section-d">SIV: Misuse Resistance and Its Limits</a>
-        <a href="#section-e">When to Use Which</a>
-        <a href="#challenge">Challenge</a>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#section-a"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is a Nonce?</a></li>
+          <li><a class="exhibit-strip-item" href="#section-b"><span class="exhibit-strip-num" aria-hidden="true">02</span> See It Break (Live)</a></li>
+          <li><a class="exhibit-strip-item" href="#section-c"><span class="exhibit-strip-num" aria-hidden="true">03</span> Why It Breaks</a></li>
+          <li><a class="exhibit-strip-item" href="#section-d"><span class="exhibit-strip-num" aria-hidden="true">04</span> SIV: Misuse Resistance and Its Limits</a></li>
+          <li><a class="exhibit-strip-item" href="#section-e"><span class="exhibit-strip-num" aria-hidden="true">05</span> When to Use Which</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+        </ol>
       </nav>
 
       <main id="main" tabindex="-1">
@@ -470,13 +472,13 @@
           <p><strong>Reading comparison:</strong> <cite>Cryptography: Algorithms, Protocols, and Standards for Computer Security</cite>, second edition, §9.2.8.1, discusses nonces and replay. Keep the two responsibilities separate: <a href="https://www.rfc-editor.org/rfc/rfc5116.html#section-1.2">RFC 5116 §1.2</a> places protocol anti-replay services outside the AEAD interface. Nonce misuse resistance does not provide replay protection.</p>
         </div>
       </section>
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
       <section class="research-context" id="wgcm-research" aria-labelledby="wgcm-heading" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7">
 <h2 id="wgcm-heading">Under consideration: wider-block GCM</h2>
 <p><a style="color:inherit;text-decoration:underline" href="https://csrc.nist.gov/pubs/sp/800/38/d/r1/2prd" target="_blank" rel="noopener noreferrer">NIST’s second pre-draft consultation (1 June 2026)</a> proposes wGCM using a <strong>256-bit-block cipher</strong>. Comments closed 31 July; this is a proposal, not a finalized replacement for GCM.</p>
 <p><strong>AES-128 and AES-256 both have 128-bit blocks.</strong> Changing the AES key length does not implement wGCM. This demo runs its existing AES modes, not Rijndael-256/wGCM. The nonce-reuse experiments and current tag guidance remain applicable to the constructions actually executed here. Reviewed 12 October 2026.</p>
 </section>
 </main>
-<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -509,12 +511,9 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
-
-
-
-      <footer>
-        <p>Part of the <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a> portfolio</p>
-        <p><em>"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</em></p>
+      <footer class="scripture-footer">
+        <p class="footer-links">Part of the <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a> portfolio</p>
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
