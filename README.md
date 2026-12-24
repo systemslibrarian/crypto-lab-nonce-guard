@@ -117,7 +117,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 
 - **44 unit tests**, 8 of them for the Challenge. They include the published AES-GCM-SIV vectors of
   RFC 8452, Appendix C.2, and its GHASH example from Appendix A.
-- **10 tests for the Python kit**, which has its own separate Python version of AES-GCM, AES-GCM-SIV
+- **17 tests for the Python kit**, which has its own separate Python version of AES-GCM, AES-GCM-SIV
   and the game.
 - **28 browser tests**. They run real Python in the page, and the accessibility gate scans the panel
   after a finished run and after an error.
