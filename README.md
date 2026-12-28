@@ -119,7 +119,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
   RFC 8452, Appendix C.2, and its GHASH example from Appendix A.
 - **17 tests for the Python kit**, which has its own separate Python version of AES-GCM, AES-GCM-SIV
   and the game.
-- **28 browser tests**. They run real Python in the page, and the accessibility gate scans the panel
+- **29 browser tests**. They run real Python in the page, and the accessibility gate scans the panel
   after a finished run and after an error.
 - **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
   changes the production build and makes a named test fail. The measured hashes are in

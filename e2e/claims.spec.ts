@@ -242,6 +242,15 @@ test('lesson text scopes nonce lengths, plaintext recovery, and per-scheme nonce
   await expect(page.getByRole('navigation', { name: 'Related demos' })).toHaveCount(1);
 });
 
+test('the page declares an icon that the site really serves', async ({ page }) => {
+  await page.goto('.');
+  const href = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect(href).toBeTruthy();
+  const response = await page.request.get(new URL(href!, page.url()).href);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/svg+xml');
+});
+
 test('the safe branch renders two actually distinct nonces for each construction', async ({ page }) => {
   await page.goto('.');
   await page.locator('#nonce-toggle-label').click();
